@@ -110,6 +110,132 @@ No database model or migration was needed. Phase 5 reads the existing Phase 1–
 - The Lead Details Activity tab merges `lead_research` and `lead_activity` events, newest first.
 - The endpoint keeps its Phase 3 path `/api/leads/:leadId/research-activity` for compatibility.
 
+## Phase 3 — research intelligence
+
+Phase 3 adds the research workspace for each lead. The lead list and profile from Phase 2 remain unchanged, and the workspace adds four research areas: sources, notes, services and activity.
+
+### Research sources
+- Each lead can have many sources. A source has a name, type, optional URL, description, research date and author.
+- Source types are `COMPANY_WEBSITE`, `LINKEDIN`, `BUSINESS_DIRECTORY`, `SEARCH_ENGINE`, `SOCIAL_MEDIA`, `NEWS_ARTICLE`, `REFERRAL` and `OTHER`.
+- Verification statuses are `UNVERIFIED`, `VERIFIED` and `NEEDS_REVIEW`.
+- A user can edit a source, change its verification, mark it for review, reset it to unverified or archive it.
+- Verification records the verifier and verification time. Returning a source to unverified clears that metadata.
+- Archived sources remain in the database and are hidden from the default list.
+- Source URLs must be valid HTTP or HTTPS URLs.
+
+### Research notes
+- A note has a title, content, note type and verification status.
+- Note types are `GENERAL`, `BUSINESS_OVERVIEW`, `WEBSITE_OBSERVATION`, `TECHNOLOGY_OBSERVATION`, `SERVICE_OPPORTUNITY` and `VERIFICATION_REQUIRED`.
+- Users can create, edit, verify, mark for review and archive notes.
+- Edits record the updating user and time. Archived notes are kept and hidden by default.
+- Notes and sources are scoped to one lead. A record from another lead returns `404`.
+
+### Service categorization
+- The shared catalogue contains four standard service categories.
+- A user can assign a category to a lead with a confidence level and verification status.
+- Confidence levels are `LOW`, `MEDIUM` and `HIGH`.
+- Each category appears once per lead. Users can update an assignment or remove it.
+- The catalogue is created by an idempotent seed and is available to both administrators and researchers.
+
+### Research summary and activity
+- The Lead Details summary strip shows source count, verified sources, notes, service opportunities, the source-verification percentage and the last research activity.
+- Research activity uses the existing `audit_logs` table under entity `lead_research`.
+- The Activity tab lists source, note and service events newest first, with the acting user and time.
+- Phase 4 later merged pipeline events into the same Activity tab.
+
+### Phase 3 database and migration
+- Migration: `server/prisma/migrations/20261210152925_phase3_research_intelligence`.
+- It adds `LeadSource`, `ResearchNote` and `LeadService`, plus the `SourceType`, `VerificationStatus`, `NoteType` and `ServiceConfidence` enums.
+- It adds indexes for lead, verification, author, archive state and research time.
+- Existing users and leads are preserved. The migration is additive and contains no destructive reset.
+
+### Phase 3 frontend
+- `Research Workspace` in the sidebar opens the lead workspace.
+- Lead Details tabs: Overview, Sources, Notes, Services and Activity. Phase 4 later added Follow-ups.
+- Each section has loading, empty, error, form-validation and confirmation states.
+- The mobile layout stacks the summary and research cards.
+
+## Phase 2 — lead management
+
+Phase 2 turns the Phase 1 account system into a working lead database.
+
+### Lead records
+- A lead has a business name, optional website, industry, location, description, status, priority, archive state, creator and updater.
+- Business names are trimmed and normalized. A normalized name cannot repeat.
+- Websites are normalized to a domain for duplicate checks. Public links must use HTTP or HTTPS.
+- Statuses are `NEW`, `RESEARCHING`, `REVIEWED`, `CONTACTED`, `FOLLOW_UP_REQUIRED`, `CONVERTED` and `NOT_RELEVANT`.
+- New leads start at `NEW` with `MEDIUM` priority.
+- Administrators and researchers can create and edit leads.
+
+### Search, filters and pagination
+- Search matches business name and website.
+- Filters cover status, priority, industry, location and archive state.
+- Sorting options are newest, oldest, priority and name.
+- The list is paginated. Page size is limited to 100 rows.
+- The lead list shows status, priority, website, industry, location, created date and row actions.
+- Dashboard counts come from real lead, user and archive data.
+
+### Duplicate detection
+- The API checks for an exact normalized name and an exact normalized domain.
+- It also checks similar names and shows a warning before a duplicate is saved.
+- A user must explicitly continue past the warning. The `allowDuplicate` flag is set only after that choice.
+- A duplicate check can run before create and against an existing lead.
+- Exact name and domain matches are the reliable signals. Similar-name matching is a warning, not a hard block.
+
+### Archive and restore
+- Archive is a soft delete. The lead row, research records and history are kept.
+- Archived leads are hidden by default and can be shown with the archive filter.
+- Archived leads can be restored.
+- Archived leads do not appear in the pipeline.
+
+### Phase 2 database and migration
+- Migration: `server/prisma/migrations/20261209040420_20261209120000_lead_model`.
+- It adds the `leads` table, lead status values and lead indexes.
+- Existing Phase 1 users and audit records are preserved.
+- The Phase 4 migration later added pipeline fields and tables.
+
+## Phase 1 — foundation, authentication and users
+
+Phase 1 builds the account and security foundation for the application.
+
+### Authentication
+- `POST /api/auth/register` creates a researcher account while public registration is enabled.
+- Public registration can never create an administrator.
+- `POST /api/auth/login` returns a short-lived access token and sets an HttpOnly refresh cookie.
+- Access tokens use a separate JWT secret. Refresh tokens use a second secret, a unique ID and a stored bcrypt hash.
+- Refresh rotation is supported. Reuse of an old refresh token revokes the account's active refresh sessions.
+- Logout revokes the refresh token and clears the cookie. Password changes also revoke refresh sessions.
+- Passwords are hashed with bcrypt and must meet the password policy. Login errors do not reveal which field is wrong.
+- Inactive accounts cannot sign in or refresh a session.
+
+### Users and roles
+- Roles are `ADMIN` and `RESEARCHER`.
+- Administrators can list users, create users, view user detail, change roles and activate or deactivate accounts.
+- A researcher can view and update their own profile, but cannot change their role, email or active state through the admin route.
+- The last active administrator cannot be demoted or deactivated.
+- User responses never include password hashes or refresh tokens.
+
+### Audit logging and administration
+- Login, logout, registration, refresh rotation and user changes write audit events.
+- Audit records store the actor, action, entity, entity ID, optional metadata, IP address, user agent and time.
+- Administrators can read audit logs and real account statistics through the admin API.
+- The dashboard shows workspace totals and recent administrative activity.
+
+### Security foundation
+- Protected routes require a valid access token.
+- RBAC middleware enforces administrator-only routes.
+- Zod schemas validate request bodies and query parameters.
+- Prisma parameterized queries protect against SQL injection.
+- CSRF protection covers cookie-authenticated mutations.
+- Authentication endpoints are rate-limited.
+- Security headers are set by the API.
+
+### Phase 1 database and migration
+- Migration: `server/prisma/migrations/20261208164455_init`.
+- It creates `users`, `refresh_tokens` and `audit_logs`.
+- A second additive migration adds the indexed refresh-token ID used for rotation and lookup.
+- The bootstrap administrator is created only when no administrator exists and bootstrap values are set.
+
 ## Database models (Phase 4)
 
 ```prisma
