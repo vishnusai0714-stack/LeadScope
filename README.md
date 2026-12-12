@@ -465,6 +465,15 @@ cd server && npm test
 cd client && npx vitest run
 ```
 
+Researcher browser test:
+
+```bash
+# Start the API and client first, then run one command from the repository root.
+npm run test:e2e:researcher
+```
+
+The default account is `researchers@example.com` with password `SamplePass123!`. Override it with `E2E_RESEARCHER_EMAIL`, `E2E_RESEARCHER_PASSWORD` and `E2E_BASE_URL`. The test uses Playwright Chromium and needs a running local database, API and Vite client. It checks login, dashboard, leads, lead details and all research tabs, pipeline, follow-ups, analytics, profile, admin-route blocking, session refresh, mobile navigation and logout.
+
 Current totals:
 
 | Phase | Backend | Frontend |

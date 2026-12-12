@@ -9,7 +9,8 @@
     "typecheck": "tsc --noEmit",
     "preview": "vite preview",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:e2e:researcher": "node e2e/researcher-flow.cjs"
   },
   "dependencies": {
     "lucide-react": "^0.534.0",
