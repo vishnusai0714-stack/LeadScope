@@ -52,6 +52,7 @@ export default function Register() {
         fullName: fullName.trim(),
         email: email.trim().toLowerCase(),
         password,
+        confirmPassword,
       });
 
       navigate('/login');

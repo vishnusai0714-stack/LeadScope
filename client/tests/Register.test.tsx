@@ -146,6 +146,7 @@ describe('Register page', () => {
         fullName: 'Test User',
         email: 'a@b.com',
         password: 'SecurePass1!',
+        confirmPassword: 'SecurePass1!',
       });
     });
   });
