@@ -61,7 +61,7 @@ export default function NewUser() {
     <div className="max-w-md mx-auto">
       <Card padding="none" className="p-6">
         <div className="flex items-center gap-2 mb-6">
-          <div className="rounded-lg p-2 bg-accent text-stone-900">
+          <div className="grid h-9 w-9 place-items-center bg-accent text-white">
             <UserPlus className="h-5 w-5" aria-hidden="true" />
           </div>
           <h2 className="font-display text-[20px] leading-none text-ink">Create researcher account</h2>

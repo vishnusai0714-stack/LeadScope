@@ -47,7 +47,7 @@ export function SelectTrigger({ className, children, ...props }: SelectTriggerPr
     <button
       type="button"
       className={cn(
-        'flex h-9 w-full items-center justify-between gap-2 rounded-md border border-border-strong bg-surface px-3 py-2 text-sm text-ink placeholder-muted/60 outline-none transition-colors focus:border-accent focus:ring-1 focus:ring-accent disabled:cursor-not-allowed disabled:opacity-50',
+        'flex h-11 w-full items-center justify-between gap-2 rounded-[4px] border border-border-strong bg-background px-3.5 py-2 text-[13px] text-ink placeholder-muted/60 outline-none transition-colors focus:border-accent focus:ring-1 focus:ring-accent disabled:cursor-not-allowed disabled:opacity-50',
         className,
       )}
       {...props}
@@ -84,7 +84,7 @@ export function SelectContent({ className, position = 'bottom', sideOffset = 4, 
   return (
     <div
       className={cn(
-        'absolute z-50 mt-1 max-h-96 min-w-[8rem] overflow-auto rounded-md border border-border-strong bg-surface shadow-lg',
+        'absolute z-50 mt-1 max-h-96 min-w-[8rem] overflow-auto rounded-none border border-border-strong bg-surface',
         position === 'top' ? '-mt-1' : 'mt-1',
         className,
       )}

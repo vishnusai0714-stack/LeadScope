@@ -34,14 +34,14 @@ export function Modal({ isOpen, onClose, title, children }: ModalProps) {
   return createPortal(
     <div className="fixed inset-0 z-[100] flex items-center justify-center">
       <div
-        className="fixed inset-0 bg-stone-950/60 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-black/80 transition-opacity"
         onClick={onClose}
       />
       <div
         role="dialog"
         aria-modal="true"
         aria-label={title ?? 'Dialog'}
-        className="relative w-full max-w-lg mx-4 rounded-xl border border-border-strong bg-surface shadow-xl animate-fade-in"
+        className="relative mx-4 w-full max-w-lg rounded-none border border-border-strong bg-surface animate-fade-in"
       >
         <div className="p-6">
           {title ? (
@@ -54,7 +54,7 @@ export function Modal({ isOpen, onClose, title, children }: ModalProps) {
         <button
           type="button"
           onClick={onClose}
-          className="absolute right-5 top-5 rounded-full p-1.5 text-muted hover:bg-surface-strong hover:text-ink transition-colors"
+          className="absolute right-5 top-5 rounded-none p-1.5 text-muted transition-colors hover:bg-white/10 hover:text-ink"
           aria-label="Close dialog"
         >
           <X className="h-4 w-4" aria-hidden="true" />

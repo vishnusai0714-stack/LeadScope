@@ -17,7 +17,7 @@ export interface TableHeaderProps extends HTMLAttributes<HTMLTableSectionElement
 
 export function TableHeader({ className, ...props }: TableHeaderProps) {
   return (
-    <thead className={cn('border-b border-border-strong bg-surface/50', className)} {...props} />
+    <thead className={cn('border-b border-border-strong bg-transparent', className)} {...props} />
   );
 }
 
@@ -43,7 +43,7 @@ export interface TableHeadProps extends HTMLAttributes<HTMLTableCellElement> {
 
 export function TableHead({ className, as: Component = 'th', children, ...props }: TableHeadProps & { children?: ReactNode }) {
   return (
-    <Component className={cn('h-9 px-4 text-left align-middle font-medium text-muted uppercase text-[11px] tracking-[0.18em]', className)} {...props}>
+    <Component className={cn('h-10 px-4 text-left align-middle font-semibold text-muted uppercase text-[11px] tracking-[1.1px]', className)} {...props}>
       {children}
     </Component>
   );

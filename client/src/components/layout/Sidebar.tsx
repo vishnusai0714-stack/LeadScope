@@ -79,17 +79,24 @@ export function Sidebar({
   return (
     <aside
       className={cn(
-        'fixed inset-y-0 left-0 z-40 w-64 transform border-r border-border-strong bg-surface transition-transform duration-300 md:relative md:translate-x-0',
+        'fixed inset-y-0 left-0 z-40 w-64 transform border-r border-border-strong bg-background transition-transform duration-300 md:relative md:translate-x-0',
         mobileOpen ? 'translate-x-0' : '-translate-x-full',
       )}
       aria-label="Main navigation"
     >
-      <div className="flex items-center justify-between h-16 px-5 shrink-0 border-b border-border-strong">
-        <span className="font-display font-bold text-[15px] tracking-tight text-ink">LeadScope</span>
+      <div className="flex h-16 shrink-0 items-center justify-between border-b border-border-strong px-5">
+        <a href="/dashboard" className="flex items-center gap-3" onClick={() => onMobileClose?.()}>
+          <span className="grid h-7 w-7 place-items-center bg-accent text-[11px] font-bold tracking-[0.08em] text-white">
+            LS
+          </span>
+          <span className="font-display text-[15px] font-semibold uppercase tracking-[0.16em] text-ink">
+            LeadScope
+          </span>
+        </a>
         <button
           type="button"
           onClick={onMobileClose}
-          className="md:hidden rounded-full p-1.5 text-muted hover:bg-surface-strong hover:text-ink"
+          className="p-1.5 text-muted transition-colors hover:bg-white/10 hover:text-ink md:hidden"
           aria-label="Close navigation"
         >
           <X className="h-5 w-5" />
@@ -115,26 +122,24 @@ export function Sidebar({
                   onMobileClose?.();
                 }}
                 className={cn(
-                  'flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm leading-6 transition-colors',
+                  'flex items-center gap-3 px-3 py-3 text-[12px] font-semibold uppercase leading-none tracking-[0.65px] transition-colors',
                   disabled
-                    ? 'text-muted-strong cursor-not-allowed'
+                    ? 'cursor-not-allowed text-muted-strong'
                     : active
-                      ? 'bg-accent text-stone-900'
-                      : 'text-muted hover:text-ink hover:bg-surface-strong',
+                      ? 'bg-accent text-white'
+                      : 'text-muted hover:bg-white/5 hover:text-ink',
                 )}
                 aria-current={active ? 'page' : undefined}
               >
                 <item.icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span className={cn(disabled ? 'font-medium' : 'font-normal')}>
-                  {item.label}
-                </span>
+                <span>{item.label}</span>
                 {item.comingSoon && (
-                  <span className="ml-auto px-2 py-0.5 rounded-full border border-border-strong bg-surface-strong text-[10px] font-mono text-muted">
+                  <span className="ml-auto rounded-full border border-border-strong bg-surface-strong px-2 py-0.5 text-[10px] font-mono text-muted">
                     Coming in a later phase
                   </span>
                 )}
                 {item.adminOnly && !isAdmin && (
-                  <span className="ml-auto px-2 py-0.5 rounded-full border border-border/50 bg-surface/50 text-[10px] font-mono text-muted/60">
+                  <span className="ml-auto rounded-full border border-border/50 bg-surface/50 px-2 py-0.5 text-[10px] font-mono text-muted/60">
                     Admin only
                   </span>
                 )}
@@ -145,11 +150,13 @@ export function Sidebar({
 
         <div className="px-4 pt-6">
           <div className="border-t border-border-strong pt-4">
-            <p className="mb-3 font-mono text-[11px] tracking-[0.18em] text-muted/70 uppercase">Account</p>
+            <p className="mb-3 font-mono text-[10px] font-semibold tracking-[1.1px] text-muted/70 uppercase">
+              Account
+            </p>
             <button
               type="button"
               onClick={handleLogout}
-              className="flex items-center gap-3 w-full rounded-lg px-3 py-2.5 text-left text-sm leading-6 text-muted hover:text-ink hover:bg-surface-strong transition-colors"
+              className="flex w-full items-center gap-3 px-3 py-3 text-left text-[12px] font-semibold uppercase leading-none tracking-[0.65px] text-muted transition-colors hover:bg-white/5 hover:text-ink"
             >
               <ShieldAlert className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Sign out</span>

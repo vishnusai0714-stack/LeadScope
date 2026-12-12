@@ -60,12 +60,15 @@ export default function Dashboard() {
   }, [loadStats]);
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h2 className="font-display text-[22px] leading-none text-ink">
+    <div className="space-y-8">
+      <div className="border-b border-border-strong pb-6">
+        <p className="font-mono text-[11px] font-semibold uppercase tracking-[1.1px] text-accent">
+          Workspace overview
+        </p>
+        <h2 className="mt-3 font-display text-[36px] leading-[1.1] tracking-[-0.36px] text-ink">
           Welcome back, {user?.email?.split('@')[0] ?? 'there'}
         </h2>
-        <p className="mt-1 text-muted">Here&apos;s an overview of your LeadScope workspace.</p>
+        <p className="mt-2 text-[14px] text-muted">Here&apos;s an overview of your LeadScope workspace.</p>
       </div>
 
       <div className="grid gap-4 md:grid-cols-3 lg:grid-cols-4">
@@ -246,9 +249,9 @@ function StatCard({
           <p className="font-mono text-[11px] tracking-[0.18em] text-muted uppercase">
             {label}
           </p>
-          <p className="mt-1 font-display text-[24px] leading-none text-ink">{value}</p>
+          <p className="mt-1 font-display text-[36px] font-medium leading-none tracking-[-0.4px] text-ink">{value}</p>
         </div>
-        <div className={`rounded-lg p-2.5 ${accent}`}>
+        <div className="grid h-11 w-11 place-items-center bg-accent/15 text-accent">
           <Icon className="h-5 w-5" aria-hidden="true" />
         </div>
       </div>
@@ -270,12 +273,12 @@ function PhaseCard({
   return (
     <Link
       to={href}
-      className="block rounded-xl border border-border-strong bg-surface p-5 transition-colors hover:border-accent/50"
+      className="group block border border-border-strong bg-surface p-5 transition-colors hover:border-accent"
     >
-      <div className="rounded-lg p-2.5 bg-surface-strong mb-4">
-        <Icon className="h-5 w-5 text-muted" aria-hidden="true" />
+      <div className="mb-4 flex h-10 w-10 items-center justify-center bg-background text-muted transition-colors group-hover:text-accent">
+        <Icon className="h-5 w-5" aria-hidden="true" />
       </div>
-      <h4 className="font-display text-[14px] leading-none text-ink mb-2">{title}</h4>
+      <h4 className="mb-2 font-display text-[16px] font-medium uppercase leading-none tracking-[0.08em] text-ink">{title}</h4>
       <p className="text-[13px] text-muted">{description}</p>
     </Link>
   );

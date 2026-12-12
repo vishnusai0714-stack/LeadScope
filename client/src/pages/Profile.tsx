@@ -82,7 +82,7 @@ export default function Profile() {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="font-display text-[22px] leading-none text-ink">User profile</h2>
+        <h2 className="font-display text-[36px] leading-[1.1] tracking-[-0.36px] text-ink">User profile</h2>
         <p className="mt-1 text-muted">Manage your account details.</p>
       </div>
 
@@ -147,7 +147,7 @@ export default function Profile() {
                   await logout();
                   navigate('/login');
                 }}
-                className="mt-3 w-full text-left text-danger hover:text-danger/80"
+                className="mt-3 w-full text-left text-[12px] font-semibold uppercase tracking-[0.65px] text-danger hover:text-white"
               >
                 <Mail className="mr-2 h-4 w-4" aria-hidden="true" />
                 Sign out

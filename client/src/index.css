@@ -1,15 +1,17 @@
 @import 'tailwindcss';
 
 /*
- * The palette below was defined as raw CSS variables but was never connected
- * to Tailwind's theme, so utility classes such as bg-surface or text-ink did
- * not resolve. These mappings expose the existing LeadScope identity.
+ * LeadScope visual system.
+ * Near-black canvas, Rosso Corsa accent, sharp geometry, hairline borders and
+ * uppercase editorial labels. FerrariSans is licensed, so the stack falls back
+ * to Inter and the platform sans.
  */
 @theme inline {
-  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+  --font-sans: 'FerrariSans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
     'Helvetica Neue', Arial, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
-  --font-display: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+  --font-mono: 'FerrariSans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'FerrariSans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
     'Helvetica Neue', Arial, sans-serif;
 
   --color-background: rgb(var(--background));
@@ -54,36 +56,36 @@
 
 @layer base {
   :root {
-    --background: 20 15 18;
-    --foreground: 240 248 255;
+    --background: 24 24 24;
+    --foreground: 255 255 255;
 
-    --surface: 26 20 25;
-    --surface-strong: 32 26 32;
-    --surface-hover: 38 32 40;
+    --surface: 48 48 48;
+    --surface-strong: 60 60 60;
+    --surface-hover: 70 70 70;
 
-    --border: 60 52 66 / 0.35;
-    --border-strong: 60 52 66 / 0.55;
+    --border: 48 48 48;
+    --border-strong: 70 70 70;
 
-    --accent: 95 225 190;
-    --accent-hover: 125 235 205;
-    --accent-muted: 95 225 190 / 0.15;
+    --accent: 218 41 28;
+    --accent-hover: 176 30 10;
+    --accent-muted: 218 41 28 / 0.14;
 
-    --ink: 240 248 255;
-    --muted: 160 155 170;
-    --muted-strong: 120 115 130;
+    --ink: 255 255 255;
+    --muted: 150 150 150;
+    --muted-strong: 120 120 120;
 
-    --danger: 240 100 110;
-    --warning: 245 180 90;
+    --danger: 241 58 44;
+    --warning: 241 58 44;
 
-    --status-new: 70 180 120;
-    --status-researching: 70 150 225;
-    --status-reviewed: 150 110 205;
-    --status-contacted: 90 180 210;
-    --status-follow-up: 210 150 70;
-    --status-converted: 150 200 70;
-    --status-not-relevant: 220 110 110;
+    --status-new: 150 150 150;
+    --status-researching: 76 152 185;
+    --status-reviewed: 143 143 143;
+    --status-contacted: 255 255 255;
+    --status-follow-up: 241 58 44;
+    --status-converted: 218 41 28;
+    --status-not-relevant: 102 102 102;
 
-    --radius: 0.5rem;
+    --radius: 0px;
   }
 
   * {
@@ -93,16 +95,25 @@
   }
 
   html {
-    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    font-family: 'FerrariSans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
       'Helvetica Neue', Arial, sans-serif;
     font-size: 16px;
     line-height: 1.5;
+    background: rgb(var(--background));
   }
 
   body {
     background: rgb(var(--background));
     color: rgb(var(--foreground));
     min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 500;
   }
 
   a {
@@ -110,7 +121,10 @@
     text-decoration: none;
   }
 
-  button, input, select, textarea {
+  button,
+  input,
+  select,
+  textarea {
     font: inherit;
     color: inherit;
   }
@@ -119,6 +133,16 @@
     cursor: pointer;
     background: none;
     border: none;
+  }
+
+  ::selection {
+    background: rgb(var(--accent));
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 2px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -138,5 +162,42 @@
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  /* Ferrari geometry: cards and bands are sharp. Pills stay for badges only. */
+  .rounded-xl,
+  .rounded-lg {
+    border-radius: 0 !important;
+  }
+
+  .font-display {
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .font-mono {
+    font-family: 'FerrariSans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+      'Helvetica Neue', Arial, sans-serif;
+    letter-spacing: 0.11em;
+  }
+
+  /* The brand's editorial band, used by page section separators. */
+  .livery-rule {
+    background: linear-gradient(90deg, rgb(var(--accent)) 0 96px, rgb(var(--border)) 96px 100%);
+    height: 1px;
+  }
+
+  /* Editorial page titles. Section heads keep their smaller scale. */
+  main h1.font-display {
+    font-size: 36px;
+    line-height: 1.1;
+    letter-spacing: -0.36px;
+    font-weight: 500;
+  }
+
+  @media (min-width: 1024px) {
+    main h1.font-display {
+      font-size: 42px;
+    }
   }
 }

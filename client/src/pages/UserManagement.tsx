@@ -119,7 +119,7 @@ export default function UserManagement() {
     <div className="space-y-6">
       <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-4">
         <div>
-          <h2 className="font-display text-[22px] leading-none text-ink">User management</h2>
+          <h2 className="font-display text-[36px] leading-[1.1] tracking-[-0.36px] text-ink">User management</h2>
           <p className="mt-1 text-muted">Administrate platform accounts and access.</p>
         </div>
 

@@ -21,7 +21,7 @@ export function Card({
   return (
     <div
       className={cn(
-        'rounded-xl border border-border-strong bg-surface shadow-sm',
+        'rounded-none border border-border-strong bg-surface',
         paddings[padding],
         className,
       )}

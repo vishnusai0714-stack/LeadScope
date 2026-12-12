@@ -23,7 +23,7 @@ export function ToastStack({
           <div
             key={toast.id}
             className={cn(
-              'flex items-start gap-3 rounded-lg border bg-surface p-4 shadow-lg',
+              'flex items-start gap-3 rounded-none border bg-surface p-4',
               toast.variant === 'destructive'
                 ? 'border-danger/40'
                 : toast.variant === 'success'
@@ -49,7 +49,7 @@ export function ToastStack({
             <button
               type="button"
               onClick={() => onDismiss(toast.id)}
-              className="rounded-full p-1 text-muted transition-colors hover:bg-surface-strong hover:text-ink"
+              className="rounded-none p-1 text-muted transition-colors hover:bg-white/10 hover:text-ink"
               aria-label="Dismiss notification"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />

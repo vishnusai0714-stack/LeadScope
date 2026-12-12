@@ -19,7 +19,7 @@ export function Textarea({
       {label ? (
         <label
           htmlFor={inputId}
-          className="flex items-center gap-2 mb-2 font-mono text-[11px] tracking-[0.18em] text-muted uppercase"
+          className="flex items-center gap-2 mb-2 font-mono text-[11px] font-semibold tracking-[1.1px] text-muted uppercase"
         >
           {label}
         </label>
@@ -27,7 +27,7 @@ export function Textarea({
       <textarea
         id={inputId}
         className={cn(
-          'block w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-ink placeholder-muted/60 focus:outline-none focus:ring-1 focus:ring-accent transition-colors',
+          'block w-full rounded-[4px] border border-border-strong bg-background px-4 py-3 text-[14px] text-ink placeholder-muted/60 transition-colors focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent',
           error ? 'border-danger' : 'border-border-strong',
           className,
         )}

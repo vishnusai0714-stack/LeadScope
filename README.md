@@ -13,6 +13,19 @@ LeadScope is a full-stack application for managing business leads with authentic
 | Phase 5 | Analytics and reports | Complete |
 | Phase 6 | Security, reliability, deployment readiness and final verification | Complete |
 
+## Visual system
+
+The interface uses a Ferrari-inspired editorial system. The layout, routes, data and accessibility behaviour are unchanged.
+
+- **Canvas:** near-black `#181818`; elevated surfaces `#303030`; hairline borders `#303030` to `#3c3c3c`.
+- **Accent:** Rosso Corsa `#da291c`, used only for primary actions, the active navigation item, key metrics and chart highlights.
+- **Type:** FerrariSans first, then Inter and the system sans. FerrariSans is licensed and is not bundled. Display text stays at weight 500.
+- **Geometry:** sharp 0px corners on buttons, cards and bands. Form inputs use 4px. Pills are reserved for badges.
+- **Labels:** navigation, buttons and captions use uppercase type with 1.1px to 1.4px tracking.
+- **Photography:** the login and registration pages use a full-bleed automotive hero image under a dark gradient.
+- **Charts:** Recharts uses the red, white and grey palette. Accessible chart data tables are unchanged.
+- **Mobile:** the top bar keeps the LeadScope mark and the slide-over navigation stays available.
+
 ## Phase 6 — security, reliability and deployment readiness
 
 Phase 6 audited the whole application and fixed confirmed security and reliability defects without redesigning the UI or adding a migration. The main changes:

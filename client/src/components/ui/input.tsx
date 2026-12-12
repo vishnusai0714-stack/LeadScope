@@ -22,7 +22,7 @@ export function Input({
       {label ? (
         <label
           htmlFor={inputId}
-          className="flex items-center gap-2 mb-2 font-mono text-[11px] tracking-[0.18em] text-muted uppercase"
+          className="flex items-center gap-2 mb-2 font-mono text-[11px] font-semibold tracking-[1.1px] text-muted uppercase"
         >
           {label}
         </label>
@@ -31,7 +31,7 @@ export function Input({
         <input
           id={inputId}
           className={cn(
-            'block w-full rounded-full border border-border-strong bg-surface px-4 py-2.5 text-ink placeholder-muted/60 focus:outline-none focus:ring-1 focus:ring-accent transition-colors',
+            'block h-12 w-full rounded-[4px] border border-border-strong bg-background px-4 py-3.5 text-[14px] text-ink placeholder-muted/60 transition-colors focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent',
             isPassword ? 'pr-12' : '',
             error ? 'border-danger' : 'border-border-strong',
             className,
@@ -45,7 +45,7 @@ export function Input({
           <button
             type="button"
             onClick={() => setShowPassword((visible) => !visible)}
-            className="absolute inset-y-0 right-2 flex items-center rounded-full px-2 text-muted transition-colors hover:text-ink focus:outline-none focus-visible:ring-1 focus-visible:ring-accent"
+            className="absolute inset-y-0 right-2 flex items-center rounded-none px-2 text-muted transition-colors hover:text-ink focus:outline-none focus-visible:ring-1 focus-visible:ring-accent"
             aria-label={showPassword ? 'Hide password' : 'Show password'}
             aria-pressed={showPassword}
             title={showPassword ? 'Hide password' : 'Show password'}

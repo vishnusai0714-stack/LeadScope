@@ -77,8 +77,9 @@ Archived leads and archived follow-ups are soft-deleted using `isArchived`; hist
 - `api.ts` centralises credentials, JSON handling, CSRF headers and error shapes.
 - Routes are lazy-loaded where the page bundle is large (analytics).
 - Shared components provide dialogs, tables, filters, badges, toasts, skeleton and empty states.
-- The visual system is a dark neutral surface with a teal accent. Phase 6 did not redesign it.
-- Desktop layouts use a persistent sidebar. Mobile uses a slide-over sidebar at 390 px.
+- The visual system is Ferrari-inspired: near-black `#181818`, elevated `#303030`, Rosso Corsa `#da291c`, sharp corners, hairline borders and uppercase labels. FerrariSans is licensed, so the stack uses Inter and system sans as fallbacks.
+- The login and registration pages use a full-bleed automotive hero image. Application pages use the same dark editorial treatment without photography.
+- Desktop layouts use a persistent sidebar. Mobile uses a compact top bar with the brand mark and a slide-over sidebar at 390 px.
 
 ## Authentication flow
 

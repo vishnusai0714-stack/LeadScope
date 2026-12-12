@@ -83,8 +83,9 @@ Verified controls include bcrypt hashing, separate JWT secrets, refresh rotation
 - Register and New User enforce the 12-character password policy.
 - External website links are rendered only for HTTP/HTTPS values.
 - The session provider verifies the user through `/auth/me`, retries once through the refresh cookie, and sends a server logout.
-- The existing dark neutral and teal design, page structure, tables, charts, dialogs and mobile sidebar were preserved.
+- Phase 6 preserved the then-current design, page structure, tables, charts, dialogs and mobile sidebar.
 - Browser checks covered loading, error, empty and confirmation states across the main pages.
+- A later UI refresh replaced the teal palette with a Ferrari-inspired system: near-black canvas, Rosso Corsa accent, sharp corners, uppercase labels and an automotive hero image on the auth pages. Features and routes did not change.
 
 ### Performance review
 
@@ -257,7 +258,7 @@ Unknown fields, invalid dates and reversed custom ranges return `400 VALIDATION_
 
 The page uses the existing Recharts dependency. It shows lead status, priority, industry, location and service-category distributions, plus lead and conversion trends. Pipeline charts show stage counts and high-priority stages. Follow-up charts show status, priority, assignee and trend data. Research charts show source types, verification, note types, service confidence and research trend.
 
-Every chart has an accessible label and a keyboard-openable data table. Loading, empty and error states are present. The layout uses the existing dark neutral and teal design.
+Every chart has an accessible label and a keyboard-openable data table. Loading, empty and error states are present. The layout uses the current Ferrari-inspired dark editorial design.
 
 ### API endpoints
 

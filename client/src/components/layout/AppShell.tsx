@@ -23,7 +23,7 @@ export function AppShell({ children }: AppShellProps) {
         {/* Mobile backdrop */}
         <div
           className={cn(
-            'fixed inset-0 z-30 bg-stone-950/40 backdrop-blur-sm',
+            'fixed inset-0 z-30 bg-black/70',
             sidebarOpen ? 'block' : 'hidden',
             'md:hidden',
           )}
@@ -31,29 +31,37 @@ export function AppShell({ children }: AppShellProps) {
           aria-hidden="true"
         />
 
-        <header className="sticky top-0 z-20 h-16 shrink-0 border-b border-border-strong bg-surface/95 backdrop-blur px-5 flex items-center justify-between md:px-8">
-          <div className="flex items-center gap-2">
+        <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center justify-between border-b border-border-strong bg-background px-5 md:px-8">
+          <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={handleToggle}
-              className="md:hidden rounded-full p-1.5 text-muted hover:bg-surface-strong hover:text-ink"
+              className="p-1.5 text-muted transition-colors hover:bg-white/10 hover:text-ink md:hidden"
               aria-label="Open navigation"
             >
               <svg className="h-5 w-5" aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
               </svg>
             </button>
+            <a href="/dashboard" className="flex items-center gap-2 md:hidden">
+              <span className="grid h-6 w-6 place-items-center bg-accent text-[9px] font-bold tracking-[0.06em] text-white">
+                LS
+              </span>
+              <span className="font-display text-[12px] font-semibold uppercase tracking-[0.14em] text-ink">
+                LeadScope
+              </span>
+            </a>
           </div>
 
-          <div className="flex items-center gap-3 text-[12px] font-mono text-muted uppercase tracking-wider">
-            <span className="text-ink">{user?.email ?? 'Guest'}</span>
-            <span className="border border-border-strong rounded-full px-1.5 py-0.5 text-[10px]">
+          <div className="flex items-center gap-3 text-[11px] font-mono uppercase tracking-[1.1px] text-muted">
+            <span className="hidden text-ink sm:inline">{user?.email ?? 'Guest'}</span>
+            <span className="border border-accent/60 px-2 py-1 text-[10px] font-semibold text-accent">
               {user?.role}
             </span>
           </div>
         </header>
 
-        <main className="flex-1 overflow-y-auto bg-background p-5 md:p-8">{children}</main>
+        <main className="flex-1 overflow-y-auto bg-background p-5 md:p-8 lg:p-10">{children}</main>
       </div>
     </div>
   );

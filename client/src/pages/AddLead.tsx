@@ -173,7 +173,7 @@ export default function AddLead() {
 
   return (
     <div className="min-h-screen bg-background">
-                <header className="border-b border-border-strong bg-surface/95">
+                <header className="border-b border-border-strong bg-background">
         <div className="max-w-7xl mx-auto px-5 py-4 flex items-center justify-between">
           <h1 className="font-display text-[22px] leading-none text-ink">
             Add Lead

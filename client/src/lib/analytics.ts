@@ -213,32 +213,32 @@ export const STATUS_LABELS: Record<string, string> = {
 };
 
 export const STATUS_COLORS: Record<string, string> = {
-  NEW: '#46b478',
-  RESEARCHING: '#4696e1',
-  REVIEWED: '#966ecd',
-  CONTACTED: '#5ab4d2',
-  FOLLOW_UP_REQUIRED: '#d29646',
-  CONVERTED: '#96c846',
-  NOT_RELEVANT: '#dc6e6e',
+  NEW: '#969696',
+  RESEARCHING: '#4c98b9',
+  REVIEWED: '#8f8f8f',
+  CONTACTED: '#ffffff',
+  FOLLOW_UP_REQUIRED: '#f13a2c',
+  CONVERTED: '#da291c',
+  NOT_RELEVANT: '#666666',
 };
 
 export const CHART_COLORS = [
-  '#5fe1be',
-  '#4696e1',
-  '#d29646',
-  '#966ecd',
-  '#5ab4d2',
-  '#96c846',
-  '#dc6e6e',
-  '#a8a29e',
+  '#da291c',
+  '#969696',
+  '#ffffff',
+  '#666666',
+  '#b01e0a',
+  '#8f8f8f',
+  '#f13a2c',
+  '#303030',
 ];
 
 export const CHART_TOOLTIP_STYLE = {
-  backgroundColor: '#1a1419',
-  border: '1px solid #3c3442',
-  borderRadius: '8px',
+  backgroundColor: '#303030',
+  border: '1px solid #3c3c3c',
+  borderRadius: '0px',
   fontSize: '12px',
-  color: '#f0f8ff',
+  color: '#ffffff',
 } as const;
 
 export function statusLabel(status: string): string {

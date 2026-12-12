@@ -46,11 +46,11 @@ import { priorityLabel } from '../lib/pipeline.js';
 
 const DEFAULT_FILTERS: AnalyticsFilters = { range: '30d' };
 
-const axisTick = { fill: '#a09baa', fontSize: 11 };
+const axisTick = { fill: '#969696', fontSize: 11 };
 const tooltipProps = {
   contentStyle: { ...CHART_TOOLTIP_STYLE },
-  labelStyle: { color: '#f0f8ff' },
-  itemStyle: { color: '#a09baa' },
+  labelStyle: { color: '#ffffff' },
+  itemStyle: { color: '#969696' },
 };
 
 function StatusBadge({ status }: { status: string }) {
@@ -184,8 +184,8 @@ export default function AnalyticsPage() {
     () =>
       data
         ? [
-            { name: 'Pending', count: data.followUps.pending, fill: '#d29646' },
-            { name: 'Completed', count: data.followUps.completed, fill: '#46b478' },
+            { name: 'Pending', count: data.followUps.pending, fill: '#b01e0a' },
+            { name: 'Completed', count: data.followUps.completed, fill: '#969696' },
             { name: 'Cancelled', count: data.followUps.cancelled, fill: '#78716c' },
           ]
         : [],
@@ -287,7 +287,7 @@ export default function AnalyticsPage() {
               >
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={leadTrend} margin={{ top: 8, right: 16, left: -16, bottom: 0 }}>
-                    <CartesianGrid stroke="#3c3442" strokeOpacity={0.4} vertical={false} />
+                    <CartesianGrid stroke="#3c3c3c" strokeOpacity={0.4} vertical={false} />
                     <XAxis
                       dataKey="bucket"
                       tickFormatter={formatBucket}
@@ -301,12 +301,12 @@ export default function AnalyticsPage() {
                       {...tooltipProps}
                       labelFormatter={(value) => formatBucket(String(value))}
                     />
-                    <Legend wrapperStyle={{ fontSize: 11, color: '#a09baa' }} />
+                    <Legend wrapperStyle={{ fontSize: 11, color: '#969696' }} />
                     <Line
                       type="monotone"
                       dataKey="created"
                       name="Created"
-                      stroke="#5fe1be"
+                      stroke="#da291c"
                       strokeWidth={2}
                       dot={false}
                       activeDot={{ r: 4 }}
@@ -316,7 +316,7 @@ export default function AnalyticsPage() {
                       type="monotone"
                       dataKey="converted"
                       name="Converted"
-                      stroke="#4696e1"
+                      stroke="#969696"
                       strokeWidth={2}
                       dot={false}
                       activeDot={{ r: 4 }}
@@ -346,7 +346,7 @@ export default function AnalyticsPage() {
                     layout="vertical"
                     margin={{ top: 4, right: 20, left: 8, bottom: 4 }}
                   >
-                    <CartesianGrid stroke="#3c3442" strokeOpacity={0.35} horizontal={false} />
+                    <CartesianGrid stroke="#3c3c3c" strokeOpacity={0.35} horizontal={false} />
                     <XAxis type="number" tick={axisTick} tickLine={false} axisLine={false} allowDecimals={false} />
                     <YAxis
                       type="category"
@@ -357,7 +357,7 @@ export default function AnalyticsPage() {
                       axisLine={false}
                     />
                     <Tooltip {...tooltipProps} />
-                    <Bar dataKey="count" name="Leads" radius={[0, 4, 4, 0]} barSize={14} isAnimationActive={false}>
+                    <Bar dataKey="count" name="Leads" radius={[0, 0, 0, 0]} barSize={14} isAnimationActive={false}>
                       {data.leads.byStatus.map((row) => (
                         <Cell key={row.status} fill={STATUS_COLORS[row.status]} />
                       ))}
@@ -378,11 +378,11 @@ export default function AnalyticsPage() {
               >
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={data.leads.byPriority.map((row) => ({ ...row, name: priorityLabel(row.priority) }))} margin={{ top: 8, right: 12, left: -20, bottom: 0 }}>
-                    <CartesianGrid stroke="#3c3442" strokeOpacity={0.35} vertical={false} />
+                    <CartesianGrid stroke="#3c3c3c" strokeOpacity={0.35} vertical={false} />
                     <XAxis dataKey="name" tick={axisTick} tickLine={false} axisLine={false} />
                     <YAxis tick={axisTick} tickLine={false} axisLine={false} allowDecimals={false} />
                     <Tooltip {...tooltipProps} />
-                    <Bar dataKey="count" name="Leads" fill="#5fe1be" radius={[4, 4, 0, 0]} barSize={38} isAnimationActive={false}>
+                    <Bar dataKey="count" name="Leads" fill="#da291c" radius={[0, 0, 0, 0]} barSize={38} isAnimationActive={false}>
                       {data.leads.byPriority.map((row, index) => (
                         <Cell key={row.priority} fill={CHART_COLORS[index % CHART_COLORS.length]} />
                       ))}
@@ -403,11 +403,11 @@ export default function AnalyticsPage() {
               >
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={data.leads.byIndustry.slice(0, 9)} layout="vertical" margin={{ top: 4, right: 20, left: 8, bottom: 4 }}>
-                    <CartesianGrid stroke="#3c3442" strokeOpacity={0.35} horizontal={false} />
+                    <CartesianGrid stroke="#3c3c3c" strokeOpacity={0.35} horizontal={false} />
                     <XAxis type="number" tick={axisTick} tickLine={false} axisLine={false} allowDecimals={false} />
                     <YAxis type="category" dataKey="name" width={100} tick={axisTick} tickLine={false} axisLine={false} />
                     <Tooltip {...tooltipProps} />
-                    <Bar dataKey="count" name="Leads" fill="#4696e1" radius={[0, 4, 4, 0]} barSize={13} isAnimationActive={false} />
+                    <Bar dataKey="count" name="Leads" fill="#969696" radius={[0, 0, 0, 0]} barSize={13} isAnimationActive={false} />
                   </BarChart>
                 </ResponsiveContainer>
               </ChartCard>
@@ -424,11 +424,11 @@ export default function AnalyticsPage() {
               >
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={data.leads.byServiceCategory.slice(0, 9)} layout="vertical" margin={{ top: 4, right: 20, left: 8, bottom: 4 }}>
-                    <CartesianGrid stroke="#3c3442" strokeOpacity={0.35} horizontal={false} />
+                    <CartesianGrid stroke="#3c3c3c" strokeOpacity={0.35} horizontal={false} />
                     <XAxis type="number" tick={axisTick} tickLine={false} axisLine={false} allowDecimals={false} />
                     <YAxis type="category" dataKey="name" width={120} tick={axisTick} tickLine={false} axisLine={false} />
                     <Tooltip {...tooltipProps} />
-                    <Bar dataKey="count" name="Leads" fill="#d29646" radius={[0, 4, 4, 0]} barSize={13} isAnimationActive={false} />
+                    <Bar dataKey="count" name="Leads" fill="#b01e0a" radius={[0, 0, 0, 0]} barSize={13} isAnimationActive={false} />
                   </BarChart>
                 </ResponsiveContainer>
               </ChartCard>
@@ -445,11 +445,11 @@ export default function AnalyticsPage() {
               >
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={data.leads.byLocation.slice(0, 9)} layout="vertical" margin={{ top: 4, right: 20, left: 8, bottom: 4 }}>
-                    <CartesianGrid stroke="#3c3442" strokeOpacity={0.35} horizontal={false} />
+                    <CartesianGrid stroke="#3c3c3c" strokeOpacity={0.35} horizontal={false} />
                     <XAxis type="number" tick={axisTick} tickLine={false} axisLine={false} allowDecimals={false} />
                     <YAxis type="category" dataKey="name" width={100} tick={axisTick} tickLine={false} axisLine={false} />
                     <Tooltip {...tooltipProps} />
-                    <Bar dataKey="count" name="Leads" fill="#966ecd" radius={[0, 4, 4, 0]} barSize={13} isAnimationActive={false} />
+                    <Bar dataKey="count" name="Leads" fill="#666666" radius={[0, 0, 0, 0]} barSize={13} isAnimationActive={false} />
                   </BarChart>
                 </ResponsiveContainer>
               </ChartCard>
@@ -533,11 +533,11 @@ export default function AnalyticsPage() {
               >
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={stageRows} layout="vertical" margin={{ top: 4, right: 20, left: 8, bottom: 4 }}>
-                    <CartesianGrid stroke="#3c3442" strokeOpacity={0.35} horizontal={false} />
+                    <CartesianGrid stroke="#3c3c3c" strokeOpacity={0.35} horizontal={false} />
                     <XAxis type="number" tick={axisTick} tickLine={false} axisLine={false} allowDecimals={false} />
                     <YAxis type="category" dataKey="name" width={110} tick={axisTick} tickLine={false} axisLine={false} />
                     <Tooltip {...tooltipProps} />
-                    <Bar dataKey="count" name="Leads" radius={[0, 4, 4, 0]} barSize={14} isAnimationActive={false}>
+                    <Bar dataKey="count" name="Leads" radius={[0, 0, 0, 0]} barSize={14} isAnimationActive={false}>
                       {stageRows.map((row) => (
                         <Cell key={row.status} fill={row.fill} />
                       ))}
@@ -558,11 +558,11 @@ export default function AnalyticsPage() {
               >
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={priorityStageRows} layout="vertical" margin={{ top: 4, right: 20, left: 8, bottom: 4 }}>
-                    <CartesianGrid stroke="#3c3442" strokeOpacity={0.35} horizontal={false} />
+                    <CartesianGrid stroke="#3c3c3c" strokeOpacity={0.35} horizontal={false} />
                     <XAxis type="number" tick={axisTick} tickLine={false} axisLine={false} allowDecimals={false} />
                     <YAxis type="category" dataKey="name" width={110} tick={axisTick} tickLine={false} axisLine={false} />
                     <Tooltip {...tooltipProps} />
-                    <Bar dataKey="count" name="High / urgent" radius={[0, 4, 4, 0]} barSize={14} isAnimationActive={false}>
+                    <Bar dataKey="count" name="High / urgent" radius={[0, 0, 0, 0]} barSize={14} isAnimationActive={false}>
                       {priorityStageRows.map((row) => (
                         <Cell key={row.status} fill={row.fill} />
                       ))}
@@ -665,11 +665,11 @@ export default function AnalyticsPage() {
               >
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={followUpStatusRows} margin={{ top: 8, right: 12, left: -20, bottom: 0 }}>
-                    <CartesianGrid stroke="#3c3442" strokeOpacity={0.35} vertical={false} />
+                    <CartesianGrid stroke="#3c3c3c" strokeOpacity={0.35} vertical={false} />
                     <XAxis dataKey="name" tick={axisTick} tickLine={false} axisLine={false} />
                     <YAxis tick={axisTick} tickLine={false} axisLine={false} allowDecimals={false} />
                     <Tooltip {...tooltipProps} />
-                    <Bar dataKey="count" name="Follow-ups" radius={[4, 4, 0, 0]} barSize={42} isAnimationActive={false}>
+                    <Bar dataKey="count" name="Follow-ups" radius={[0, 0, 0, 0]} barSize={42} isAnimationActive={false}>
                       {followUpStatusRows.map((row) => (
                         <Cell key={row.name} fill={row.fill} />
                       ))}
@@ -690,11 +690,11 @@ export default function AnalyticsPage() {
               >
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={data.followUps.byPriority.map((row) => ({ ...row, name: priorityLabel(row.priority) }))} margin={{ top: 8, right: 12, left: -20, bottom: 0 }}>
-                    <CartesianGrid stroke="#3c3442" strokeOpacity={0.35} vertical={false} />
+                    <CartesianGrid stroke="#3c3c3c" strokeOpacity={0.35} vertical={false} />
                     <XAxis dataKey="name" tick={axisTick} tickLine={false} axisLine={false} />
                     <YAxis tick={axisTick} tickLine={false} axisLine={false} allowDecimals={false} />
                     <Tooltip {...tooltipProps} />
-                    <Bar dataKey="count" name="Follow-ups" fill="#d29646" radius={[4, 4, 0, 0]} barSize={42} isAnimationActive={false} />
+                    <Bar dataKey="count" name="Follow-ups" fill="#b01e0a" radius={[0, 0, 0, 0]} barSize={42} isAnimationActive={false} />
                   </BarChart>
                 </ResponsiveContainer>
               </ChartCard>
@@ -711,11 +711,11 @@ export default function AnalyticsPage() {
               >
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={data.followUps.byAssignee.slice(0, 8)} layout="vertical" margin={{ top: 4, right: 20, left: 8, bottom: 4 }}>
-                    <CartesianGrid stroke="#3c3442" strokeOpacity={0.35} horizontal={false} />
+                    <CartesianGrid stroke="#3c3c3c" strokeOpacity={0.35} horizontal={false} />
                     <XAxis type="number" tick={axisTick} tickLine={false} axisLine={false} allowDecimals={false} />
                     <YAxis type="category" dataKey="name" width={110} tick={axisTick} tickLine={false} axisLine={false} />
                     <Tooltip {...tooltipProps} />
-                    <Bar dataKey="count" name="Follow-ups" fill="#5fe1be" radius={[0, 4, 4, 0]} barSize={13} isAnimationActive={false} />
+                    <Bar dataKey="count" name="Follow-ups" fill="#da291c" radius={[0, 0, 0, 0]} barSize={13} isAnimationActive={false} />
                   </BarChart>
                 </ResponsiveContainer>
               </ChartCard>
@@ -736,13 +736,13 @@ export default function AnalyticsPage() {
               >
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={data.followUps.trend} margin={{ top: 8, right: 16, left: -16, bottom: 0 }}>
-                    <CartesianGrid stroke="#3c3442" strokeOpacity={0.4} vertical={false} />
+                    <CartesianGrid stroke="#3c3c3c" strokeOpacity={0.4} vertical={false} />
                     <XAxis dataKey="bucket" tickFormatter={formatBucket} tick={axisTick} tickLine={false} axisLine={false} minTickGap={20} />
                     <YAxis tick={axisTick} tickLine={false} axisLine={false} allowDecimals={false} />
                     <Tooltip {...tooltipProps} labelFormatter={(value) => formatBucket(String(value))} />
-                    <Legend wrapperStyle={{ fontSize: 11, color: '#a09baa' }} />
-                    <Line type="monotone" dataKey="created" name="Created" stroke="#5fe1be" strokeWidth={2} dot={false} isAnimationActive={false} />
-                    <Line type="monotone" dataKey="completed" name="Completed" stroke="#46b478" strokeWidth={2} dot={false} isAnimationActive={false} />
+                    <Legend wrapperStyle={{ fontSize: 11, color: '#969696' }} />
+                    <Line type="monotone" dataKey="created" name="Created" stroke="#da291c" strokeWidth={2} dot={false} isAnimationActive={false} />
+                    <Line type="monotone" dataKey="completed" name="Completed" stroke="#969696" strokeWidth={2} dot={false} isAnimationActive={false} />
                   </LineChart>
                 </ResponsiveContainer>
               </ChartCard>
@@ -769,11 +769,11 @@ export default function AnalyticsPage() {
               >
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={data.research.sourcesByType.map((row) => ({ ...row, name: typeLabel(row.type) }))} layout="vertical" margin={{ top: 4, right: 20, left: 8, bottom: 4 }}>
-                    <CartesianGrid stroke="#3c3442" strokeOpacity={0.35} horizontal={false} />
+                    <CartesianGrid stroke="#3c3c3c" strokeOpacity={0.35} horizontal={false} />
                     <XAxis type="number" tick={axisTick} tickLine={false} axisLine={false} allowDecimals={false} />
                     <YAxis type="category" dataKey="name" width={120} tick={axisTick} tickLine={false} axisLine={false} />
                     <Tooltip {...tooltipProps} />
-                    <Bar dataKey="count" name="Sources" fill="#4696e1" radius={[0, 4, 4, 0]} barSize={12} isAnimationActive={false} />
+                    <Bar dataKey="count" name="Sources" fill="#969696" radius={[0, 0, 0, 0]} barSize={12} isAnimationActive={false} />
                   </BarChart>
                 </ResponsiveContainer>
               </ChartCard>
@@ -790,11 +790,11 @@ export default function AnalyticsPage() {
               >
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={data.research.sourceVerification.map((row) => ({ ...row, name: typeLabel(row.status) }))} margin={{ top: 8, right: 12, left: -20, bottom: 0 }}>
-                    <CartesianGrid stroke="#3c3442" strokeOpacity={0.35} vertical={false} />
+                    <CartesianGrid stroke="#3c3c3c" strokeOpacity={0.35} vertical={false} />
                     <XAxis dataKey="name" tick={axisTick} tickLine={false} axisLine={false} />
                     <YAxis tick={axisTick} tickLine={false} axisLine={false} allowDecimals={false} />
                     <Tooltip {...tooltipProps} />
-                    <Bar dataKey="count" name="Sources" fill="#46b478" radius={[4, 4, 0, 0]} barSize={42} isAnimationActive={false} />
+                    <Bar dataKey="count" name="Sources" fill="#969696" radius={[0, 0, 0, 0]} barSize={42} isAnimationActive={false} />
                   </BarChart>
                 </ResponsiveContainer>
               </ChartCard>
@@ -811,11 +811,11 @@ export default function AnalyticsPage() {
               >
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={data.research.notesByType.map((row) => ({ ...row, name: typeLabel(row.type) }))} layout="vertical" margin={{ top: 4, right: 20, left: 8, bottom: 4 }}>
-                    <CartesianGrid stroke="#3c3442" strokeOpacity={0.35} horizontal={false} />
+                    <CartesianGrid stroke="#3c3c3c" strokeOpacity={0.35} horizontal={false} />
                     <XAxis type="number" tick={axisTick} tickLine={false} axisLine={false} allowDecimals={false} />
                     <YAxis type="category" dataKey="name" width={120} tick={axisTick} tickLine={false} axisLine={false} />
                     <Tooltip {...tooltipProps} />
-                    <Bar dataKey="count" name="Notes" fill="#966ecd" radius={[0, 4, 4, 0]} barSize={12} isAnimationActive={false} />
+                    <Bar dataKey="count" name="Notes" fill="#666666" radius={[0, 0, 0, 0]} barSize={12} isAnimationActive={false} />
                   </BarChart>
                 </ResponsiveContainer>
               </ChartCard>
@@ -832,11 +832,11 @@ export default function AnalyticsPage() {
               >
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={data.research.serviceConfidence.map((row) => ({ ...row, name: typeLabel(row.confidence) }))} margin={{ top: 8, right: 12, left: -20, bottom: 0 }}>
-                    <CartesianGrid stroke="#3c3442" strokeOpacity={0.35} vertical={false} />
+                    <CartesianGrid stroke="#3c3c3c" strokeOpacity={0.35} vertical={false} />
                     <XAxis dataKey="name" tick={axisTick} tickLine={false} axisLine={false} />
                     <YAxis tick={axisTick} tickLine={false} axisLine={false} allowDecimals={false} />
                     <Tooltip {...tooltipProps} />
-                    <Bar dataKey="count" name="Categories" fill="#d29646" radius={[4, 4, 0, 0]} barSize={42} isAnimationActive={false} />
+                    <Bar dataKey="count" name="Categories" fill="#b01e0a" radius={[0, 0, 0, 0]} barSize={42} isAnimationActive={false} />
                   </BarChart>
                 </ResponsiveContainer>
               </ChartCard>
@@ -858,14 +858,14 @@ export default function AnalyticsPage() {
               >
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={data.research.trend} margin={{ top: 8, right: 12, left: -20, bottom: 0 }}>
-                    <CartesianGrid stroke="#3c3442" strokeOpacity={0.35} vertical={false} />
+                    <CartesianGrid stroke="#3c3c3c" strokeOpacity={0.35} vertical={false} />
                     <XAxis dataKey="bucket" tickFormatter={formatBucket} tick={axisTick} tickLine={false} axisLine={false} minTickGap={20} />
                     <YAxis tick={axisTick} tickLine={false} axisLine={false} allowDecimals={false} />
                     <Tooltip {...tooltipProps} labelFormatter={(value) => formatBucket(String(value))} />
-                    <Legend wrapperStyle={{ fontSize: 11, color: '#a09baa' }} />
-                    <Bar dataKey="sources" name="Sources" stackId="research" fill="#4696e1" isAnimationActive={false} />
-                    <Bar dataKey="notes" name="Notes" stackId="research" fill="#966ecd" isAnimationActive={false} />
-                    <Bar dataKey="services" name="Services" stackId="research" fill="#d29646" radius={[4, 4, 0, 0]} isAnimationActive={false} />
+                    <Legend wrapperStyle={{ fontSize: 11, color: '#969696' }} />
+                    <Bar dataKey="sources" name="Sources" stackId="research" fill="#969696" isAnimationActive={false} />
+                    <Bar dataKey="notes" name="Notes" stackId="research" fill="#666666" isAnimationActive={false} />
+                    <Bar dataKey="services" name="Services" stackId="research" fill="#b01e0a" radius={[0, 0, 0, 0]} isAnimationActive={false} />
                   </BarChart>
                 </ResponsiveContainer>
               </ChartCard>

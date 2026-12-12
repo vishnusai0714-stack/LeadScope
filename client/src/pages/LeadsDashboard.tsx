@@ -226,13 +226,13 @@ export default function LeadsDashboard() {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="border-b border-border-strong bg-surface/95">
+      <header className="border-b border-border-strong bg-background">
         <div className="max-w-7xl mx-auto px-5 py-4 flex items-center justify-between">
           <h1 className="font-display text-[22px] leading-none text-ink">
             Leads
           </h1>
           <div className="flex items-center gap-3">
-            <Button variant="secondary" onClick={() => navigate('/leads/new')}>
+            <Button variant="primary" onClick={() => navigate('/leads/new')}>
               <Plus className="mr-2 h-4 w-4" aria-hidden="true" /> Add Lead
             </Button>
           </div>
@@ -249,7 +249,7 @@ export default function LeadsDashboard() {
             <Skeleton className="h-8 w-20 rounded" />
           </div>
         ) : stats ? (
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+          <div className="mb-6 grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-5">
             <Card padding="none">
               <div className="p-4 border-l-4 border-accent bg-accent/10">
                 <div className="flex items-center justify-between">
