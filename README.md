@@ -22,7 +22,7 @@ The interface uses a Ferrari-inspired editorial system. The layout, routes, data
 - **Type:** FerrariSans first, then Inter and the system sans. FerrariSans is licensed and is not bundled. Display text stays at weight 500.
 - **Geometry:** sharp 0px corners on buttons, cards and bands. Form inputs use 4px. Pills are reserved for badges.
 - **Labels:** navigation, buttons and captions use uppercase type with 1.1px to 1.4px tracking.
-- **Photography:** the login and registration pages use a full-bleed automotive hero image under a dark gradient.
+- **Visual:** the login and registration pages use a full-bleed lead-intelligence network image under a dark gradient.
 - **Charts:** Recharts uses the red, white and grey palette. Accessible chart data tables are unchanged.
 - **Mobile:** the top bar keeps the LeadScope mark and the slide-over navigation stays available.
 

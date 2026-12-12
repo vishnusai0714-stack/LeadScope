@@ -85,7 +85,7 @@ Verified controls include bcrypt hashing, separate JWT secrets, refresh rotation
 - The session provider verifies the user through `/auth/me`, retries once through the refresh cookie, and sends a server logout.
 - Phase 6 preserved the then-current design, page structure, tables, charts, dialogs and mobile sidebar.
 - Browser checks covered loading, error, empty and confirmation states across the main pages.
-- A later UI refresh replaced the teal palette with a Ferrari-inspired system: near-black canvas, Rosso Corsa accent, sharp corners, uppercase labels and an automotive hero image on the auth pages. Features and routes did not change.
+- A later UI refresh replaced the teal palette with a Ferrari-inspired system: near-black canvas, Rosso Corsa accent, sharp corners, uppercase labels and a lead-intelligence network image on the auth pages. Features and routes did not change.
 
 ### Performance review
 

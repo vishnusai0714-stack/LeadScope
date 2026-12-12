@@ -34,7 +34,7 @@ export function AuthLayout({
         className="relative hidden flex-col justify-between overflow-hidden border-r border-border-strong bg-cover bg-center p-12 lg:flex xl:p-16"
         style={{
           backgroundImage:
-            "linear-gradient(180deg, rgba(24,24,24,0.62) 0%, rgba(24,24,24,0.18) 42%, rgba(24,24,24,0.94) 100%), url('/auth-hero.jpg')",
+            "linear-gradient(180deg, rgba(24,24,24,0.62) 0%, rgba(24,24,24,0.18) 42%, rgba(24,24,24,0.94) 100%), url('/leadscope-visual.jpg')",
         }}
       >
         <div className="absolute left-0 top-0 h-1 w-full bg-accent" aria-hidden="true" />
