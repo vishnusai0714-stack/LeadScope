@@ -1,0 +1,22 @@
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: leadscope-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: leadscope
+      POSTGRES_PASSWORD: leadscope_dev
+      POSTGRES_DB: leadscope
+    ports:
+      - '127.0.0.1:5433:5432'
+    volumes:
+      - leadscope_pgdata:/var/lib/postgresql/data
+      - ./docker/init-test-db.sql:/docker-entrypoint-initdb.d/10-init-test-db.sql:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U leadscope -d leadscope']
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  leadscope_pgdata:

@@ -1,0 +1,343 @@
+// LeadScope — Phase 1 foundation schema.
+// Authentication, users, sessions and audit logging for BASIXERA TECH.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id            String    @id @default(cuid())
+  fullName      String
+  email         String    @unique
+  emailLower    String    @unique
+  passwordHash  String
+  role          Role      @default(RESEARCHER)
+  isActive      Boolean   @default(true)
+  emailVerified Boolean   @default(false)
+  lastLoginAt   DateTime? @map("last_login_at")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+
+  refreshTokens RefreshToken[]
+  auditLogs     AuditLog[]
+
+  leadsCreated  Lead[]    @relation("leadCreator")
+  leadsUpdated  Lead[]    @relation("leadUpdater")
+
+  sourcesCreated  LeadSource[] @relation("sourceCreator")
+  sourcesVerified LeadSource[] @relation("sourceVerifier")
+  notesCreated    ResearchNote[] @relation("noteCreator")
+  notesUpdated    ResearchNote[] @relation("noteUpdater")
+  servicesCreated LeadService[] @relation("serviceCreator")
+
+  statusChanges    LeadStatusHistory[] @relation("statusChanger")
+  followUpsAssigned FollowUp[]         @relation("followUpAssignee")
+  followUpsCreated  FollowUp[]         @relation("followUpCreator")
+  followUpsCompleted FollowUp[]        @relation("followUpCompleter")
+
+  @@index([emailLower])
+  @@index([role])
+  @@index([isActive])
+  @@index([createdAt])
+  @@map("users")
+}
+
+model RefreshToken {
+  id        String   @id @default(cuid())
+  userId    String   @map("user_id")
+  tokenId   String   @unique @map("token_id")
+  tokenHash String   @map("token_hash")
+  expiresAt DateTime @map("expires_at")
+  revokedAt DateTime? @map("revoked_at")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([userId, tokenId])
+  @@index([expiresAt])
+  @@map("refresh_tokens")
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?  @map("user_id")
+  action    String
+  entity    String
+  entityId  String?  @map("entity_id")
+  metadata  Json?    @default("{}")
+  ipAddress String?  @map("ip_address")
+  userAgent String?  @map("user_agent")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([action])
+  @@index([entity])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+enum Role {
+  ADMIN
+  RESEARCHER
+}
+
+enum LeadStatus {
+  NEW
+  RESEARCHING
+  REVIEWED
+  CONTACTED
+  FOLLOW_UP_REQUIRED
+  CONVERTED
+  NOT_RELEVANT
+}
+
+enum LeadPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+model Lead {
+  id                String    @id @default(uuid())
+  businessName      String
+  normalizedBusinessName String @unique
+  website           String?
+  normalizedDomain  String?
+  industry          String?
+  location          String?
+  description       String?
+  status            LeadStatus @default(NEW)
+  priority          LeadPriority @default(MEDIUM)
+  priorityReason    String?    @map("priority_reason")
+  isArchived        Boolean   @default(false)
+  createdById       String    @map("created_by_id")
+  updatedById       String?   @map("updated_by_id")
+  createdAt         DateTime  @default(now()) @map("created_at")
+  updatedAt         DateTime  @updatedAt @map("updated_at")
+  archivedAt        DateTime? @map("archived_at")
+
+  createdBy         User      @relation("leadCreator", fields: [createdById], references: [id], onDelete: SetNull)
+  updatedBy         User?     @relation("leadUpdater", fields: [updatedById], references: [id], onDelete: SetNull)
+
+  sources       LeadSource[]
+  researchNotes ResearchNote[]
+  services      LeadService[]
+  statusHistory LeadStatusHistory[]
+  followUps     FollowUp[]
+
+  @@index([normalizedBusinessName])
+  @@index([normalizedDomain])
+  @@index([industry])
+  @@index([location])
+  @@index([status])
+  @@index([priority])
+  @@index([isArchived])
+  @@index([createdAt])
+  @@map("leads")
+}
+
+// ---------------------------------------------------------------------------
+// Phase 3 — Source tracking, research notes and service categorization.
+// ---------------------------------------------------------------------------
+
+enum SourceType {
+  COMPANY_WEBSITE
+  LINKEDIN
+  BUSINESS_DIRECTORY
+  SEARCH_ENGINE
+  SOCIAL_MEDIA
+  NEWS_ARTICLE
+  REFERRAL
+  OTHER
+}
+
+enum VerificationStatus {
+  UNVERIFIED
+  VERIFIED
+  NEEDS_REVIEW
+}
+
+enum NoteType {
+  GENERAL
+  BUSINESS_OVERVIEW
+  WEBSITE_OBSERVATION
+  TECHNOLOGY_OBSERVATION
+  SERVICE_OPPORTUNITY
+  VERIFICATION_REQUIRED
+}
+
+enum ServiceConfidence {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+model LeadSource {
+  id                 String             @id @default(uuid())
+  leadId             String             @map("lead_id")
+  sourceName         String             @map("source_name")
+  sourceType         SourceType         @map("source_type")
+  sourceUrl          String?            @map("source_url")
+  description        String?
+  researchedAt       DateTime           @default(now()) @map("researched_at")
+  verificationStatus VerificationStatus @default(UNVERIFIED) @map("verification_status")
+  verifiedAt         DateTime?          @map("verified_at")
+  verifiedById       String?            @map("verified_by_id")
+  createdById        String             @map("created_by_id")
+  isArchived         Boolean            @default(false) @map("is_archived")
+  archivedAt         DateTime?          @map("archived_at")
+  createdAt          DateTime           @default(now()) @map("created_at")
+  updatedAt          DateTime           @updatedAt @map("updated_at")
+
+  lead       Lead  @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  createdBy  User  @relation("sourceCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  verifiedBy User? @relation("sourceVerifier", fields: [verifiedById], references: [id], onDelete: SetNull)
+
+  @@index([leadId])
+  @@index([leadId, verificationStatus])
+  @@index([leadId, isArchived])
+  @@index([verifiedById])
+  @@index([createdAt])
+  @@map("lead_sources")
+}
+
+model ResearchNote {
+  id                 String             @id @default(uuid())
+  leadId             String             @map("lead_id")
+  title              String
+  content            String
+  noteType           NoteType           @default(GENERAL) @map("note_type")
+  verificationStatus VerificationStatus @default(UNVERIFIED) @map("verification_status")
+  createdById        String             @map("created_by_id")
+  updatedById        String?            @map("updated_by_id")
+  isArchived         Boolean            @default(false) @map("is_archived")
+  archivedAt         DateTime?          @map("archived_at")
+  createdAt          DateTime           @default(now()) @map("created_at")
+  updatedAt          DateTime           @updatedAt @map("updated_at")
+
+  lead      Lead  @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  createdBy User  @relation("noteCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  updatedBy User? @relation("noteUpdater", fields: [updatedById], references: [id], onDelete: SetNull)
+
+  @@index([leadId])
+  @@index([leadId, verificationStatus])
+  @@index([leadId, isArchived])
+  @@index([createdAt])
+  @@map("research_notes")
+}
+
+model ServiceCategory {
+  id          String   @id @default(uuid())
+  name        String
+  slug        String   @unique
+  description String?
+  isActive    Boolean  @default(true) @map("is_active")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  services LeadService[]
+
+  @@index([isActive])
+  @@map("service_categories")
+}
+
+model LeadService {
+  id                 String             @id @default(uuid())
+  leadId             String             @map("lead_id")
+  serviceCategoryId  String             @map("service_category_id")
+  assessment         String?
+  confidence         ServiceConfidence  @default(LOW)
+  verificationStatus VerificationStatus @default(UNVERIFIED) @map("verification_status")
+  createdById        String             @map("created_by_id")
+  createdAt          DateTime           @default(now()) @map("created_at")
+  updatedAt          DateTime           @updatedAt @map("updated_at")
+
+  lead            Lead            @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  serviceCategory ServiceCategory @relation(fields: [serviceCategoryId], references: [id], onDelete: Restrict)
+  createdBy       User            @relation("serviceCreator", fields: [createdById], references: [id], onDelete: Restrict)
+
+  @@unique([leadId, serviceCategoryId])
+  @@index([leadId])
+  @@index([serviceCategoryId])
+  @@index([leadId, verificationStatus])
+  @@index([createdAt])
+  @@map("lead_services")
+}
+
+// ---------------------------------------------------------------------------
+// Phase 4 — Pipeline, status history and follow-up management.
+// ---------------------------------------------------------------------------
+
+enum FollowUpStatus {
+  PENDING
+  COMPLETED
+  CANCELLED
+}
+
+enum FollowUpPriority {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+model LeadStatusHistory {
+  id             String      @id @default(uuid())
+  leadId         String      @map("lead_id")
+  previousStatus LeadStatus? @map("previous_status")
+  newStatus      LeadStatus  @map("new_status")
+  reason         String?
+  changedById    String      @map("changed_by_id")
+  changedAt      DateTime    @default(now()) @map("changed_at")
+
+  lead      Lead @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  changedBy User @relation("statusChanger", fields: [changedById], references: [id], onDelete: Restrict)
+
+  @@index([leadId])
+  @@index([leadId, changedAt])
+  @@index([newStatus])
+  @@index([changedAt])
+  @@map("lead_status_history")
+}
+
+model FollowUp {
+  id            String           @id @default(uuid())
+  leadId        String           @map("lead_id")
+  title         String
+  description   String?
+  dueAt         DateTime         @map("due_at")
+  status        FollowUpStatus   @default(PENDING)
+  priority      FollowUpPriority @default(MEDIUM)
+  assignedToId  String?          @map("assigned_to_id")
+  createdById   String           @map("created_by_id")
+  completedAt   DateTime?        @map("completed_at")
+  completedById String?          @map("completed_by_id")
+  isArchived    Boolean          @default(false) @map("is_archived")
+  archivedAt    DateTime?        @map("archived_at")
+  createdAt     DateTime         @default(now()) @map("created_at")
+  updatedAt     DateTime         @updatedAt @map("updated_at")
+
+  lead        Lead  @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  assignedTo  User? @relation("followUpAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+  createdBy   User  @relation("followUpCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  completedBy User? @relation("followUpCompleter", fields: [completedById], references: [id], onDelete: SetNull)
+
+  @@index([leadId])
+  @@index([leadId, status])
+  @@index([status])
+  @@index([priority])
+  @@index([dueAt])
+  @@index([assignedToId])
+  @@index([isArchived])
+  @@index([completedAt])
+  @@index([createdAt])
+  @@map("follow_ups")
+}

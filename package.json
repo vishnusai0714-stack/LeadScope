@@ -1,0 +1,44 @@
+{
+  "name": "leadscope",
+  "version": "0.1.0",
+  "private": true,
+  "description": "LeadScope — Business Lead Discovery & Enquiry Intelligence Platform by BASIXERA TECH",
+  "type": "module",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently --kill-others-on-fail -n API,WEB -c cyan,green \\\"npm:dev:server\\\" \\\"npm:dev:client\\\"",
+    "dev:server": "npm run dev --workspace server",
+    "dev:client": "npm run dev --workspace client",
+    "build": "npm run build --workspace server && npm run build --workspace client",
+    "typecheck": "npm run typecheck --workspace server && npm run typecheck --workspace client",
+    "start": "npm run start --workspace server",
+    "test": "npm run test --workspace server",
+    "test:watch": "npm run test:watch --workspace server",
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose down",
+    "db:wait": "until docker exec leadscope-db pg_isready -U leadscope -d leadscope >/dev/null 2>&1; do sleep 1; done",
+    "db:migrate": "npm run db:migrate --workspace server",
+    "db:deploy": "npm run db:deploy --workspace server",
+    "db:seed": "npm run db:seed --workspace server",
+    "db:generate": "npm run db:generate --workspace server",
+    "db:studio": "npm run db:studio --workspace server",
+    "setup": "npm run db:up && npm run db:wait && npm run db:deploy && npm run db:generate && npm run db:seed",
+    "format": "prettier --write \\\"**/*.{ts,tsx,css,json,md,yml}\\\""
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "prettier": "^3.6.2"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "allowScripts": {
+    "@prisma/engines@7.10.1": true,
+    "esbuild@0.28.2": true,
+    "prisma@7.10.1": true,
+    "bcrypt@^5.1.1": true
+  }
+}

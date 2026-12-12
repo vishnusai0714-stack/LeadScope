@@ -1,0 +1,142 @@
+@import 'tailwindcss';
+
+/*
+ * The palette below was defined as raw CSS variables but was never connected
+ * to Tailwind's theme, so utility classes such as bg-surface or text-ink did
+ * not resolve. These mappings expose the existing LeadScope identity.
+ */
+@theme inline {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+  --font-display: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+
+  --color-background: rgb(var(--background));
+  --color-surface: rgb(var(--surface));
+  --color-surface-strong: rgb(var(--surface-strong));
+  --color-surface-hover: rgb(var(--surface-hover));
+
+  --color-border: rgb(var(--border));
+  --color-border-strong: rgb(var(--border-strong));
+
+  --color-accent: rgb(var(--accent));
+  --color-accent-hover: rgb(var(--accent-hover));
+  --color-accent-muted: rgb(var(--accent-muted));
+  --color-primary: rgb(var(--accent));
+
+  --color-ink: rgb(var(--ink));
+  --color-muted: rgb(var(--muted));
+  --color-muted-strong: rgb(var(--muted-strong));
+
+  --color-danger: rgb(var(--danger));
+  --color-warning: rgb(var(--warning));
+
+  --color-status-new: rgb(var(--status-new));
+  --color-status-researching: rgb(var(--status-researching));
+  --color-status-reviewed: rgb(var(--status-reviewed));
+  --color-status-contacted: rgb(var(--status-contacted));
+  --color-status-follow-up: rgb(var(--status-follow-up));
+  --color-status-converted: rgb(var(--status-converted));
+  --color-status-not-relevant: rgb(var(--status-not-relevant));
+
+  --animate-fade-in: fade-in 140ms ease-out;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@layer base {
+  :root {
+    --background: 20 15 18;
+    --foreground: 240 248 255;
+
+    --surface: 26 20 25;
+    --surface-strong: 32 26 32;
+    --surface-hover: 38 32 40;
+
+    --border: 60 52 66 / 0.35;
+    --border-strong: 60 52 66 / 0.55;
+
+    --accent: 95 225 190;
+    --accent-hover: 125 235 205;
+    --accent-muted: 95 225 190 / 0.15;
+
+    --ink: 240 248 255;
+    --muted: 160 155 170;
+    --muted-strong: 120 115 130;
+
+    --danger: 240 100 110;
+    --warning: 245 180 90;
+
+    --status-new: 70 180 120;
+    --status-researching: 70 150 225;
+    --status-reviewed: 150 110 205;
+    --status-contacted: 90 180 210;
+    --status-follow-up: 210 150 70;
+    --status-converted: 150 200 70;
+    --status-not-relevant: 220 110 110;
+
+    --radius: 0.5rem;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+      'Helvetica Neue', Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  body {
+    background: rgb(var(--background));
+    color: rgb(var(--foreground));
+    min-height: 100vh;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button, input, select, textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+    background: none;
+    border: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
